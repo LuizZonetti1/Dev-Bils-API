@@ -1,4 +1,4 @@
-import Fastify from 'fastify'; 
+import Fastify from 'fastify';
 import type { FastifyInstance } from 'fastify';
 import routes from './routes/index';
 
