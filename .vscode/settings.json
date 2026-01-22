@@ -1,5 +1,6 @@
 {
     "editor.formatOnSave": true,
+    "prisma.pinToPrisma6": true,
     "editor.codeActionsOnSave": {
         "source.organizeImports.biome": "always"
     },
@@ -10,7 +11,7 @@
         "editor.defaultFormatter": "biomejs.biome"
     },
     "[typescript]": {
-        "editor.defaultFormatter": "vscode.typescript-language-features"
+        "editor.defaultFormatter": "biomejs.biome"
     },
     "[typescriptreact]": {
         "editor.defaultFormatter": "biomejs.biome"
