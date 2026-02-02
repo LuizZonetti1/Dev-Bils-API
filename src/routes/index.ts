@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import categoryRoutes from './category.routes';
 
 async function routes(fastify: FastifyInstance): Promise<void> {
 
@@ -8,6 +9,8 @@ async function routes(fastify: FastifyInstance): Promise<void> {
             message: 'Dev Bills API is running smoothly!'
         };
     });
+
+    fastify.register(categoryRoutes, { prefix: '/categories' });
 
 }
 
