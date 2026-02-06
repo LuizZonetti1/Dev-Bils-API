@@ -1,12 +1,11 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { createTransactionSchema } from '../../schemas/transection.schema';
-import { Transaction } from '../../../generated/prisma/index';
 import prisma from "../../config/prisma";
 
 
 
 const createTransection = async (request: FastifyRequest, reply: FastifyReply): Promise<void> => {
-    const userId = "some-user-id"; // This should come from authentication middleware
+    const userId = "some-user-id";
 
     if(!userId) {
         reply.status(401).send({ error: 'usuario não autenticado' });
@@ -52,10 +51,10 @@ const createTransection = async (request: FastifyRequest, reply: FastifyReply): 
         reply.status(201).send(newTransaction);
 
     } catch (error) {
-        request.log.error("Error creating transaction:", error);
+        request.log.error("Error creating transaction:");
         reply.status(500).send({ error: "An error occurred while creating the transaction." });
     }
 }
 
 export default createTransection;
-    
+     
