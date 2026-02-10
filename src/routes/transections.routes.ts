@@ -1,9 +1,9 @@
 import type { FastifyInstance } from "fastify";
 import createTransection from "../controller/transections/createTransactions.controller";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { createTransactionSchema, getTransactionsSchema } from "../schemas/transection.schema";
+import { createTransactionSchema, getTransactionsSchema, getTransactionsSummarySchema } from "../schemas/transection.schema";
 import { getTransactions } from '../controller/transections/getTransactions.controller';
-
+import { getTransactionsSummary } from "../controller/transections/getTransactionsSummary.controller";
 
 const transactionRoutes = async (fastify: FastifyInstance): Promise<void> => {
 
@@ -26,6 +26,16 @@ const transactionRoutes = async (fastify: FastifyInstance): Promise<void> => {
             querystring: zodToJsonSchema(getTransactionsSchema),
         },
         handler: getTransactions
+    });
+
+    //Buscar o resumo
+    fastify.route({
+        method: 'GET',
+        url: '/summary',
+        schema: {
+            querystring: zodToJsonSchema(getTransactionsSummarySchema),
+        },
+        handler: getTransactionsSummary
     });
 
 }
