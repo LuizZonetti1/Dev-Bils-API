@@ -3,8 +3,8 @@ import type { GetTransactionsSummaryQuery } from "../../schemas/transection.sche
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import prisma from "../../config/prisma";
-import { CategorySummary } from "../../types/category.types";
-import { TransactionSummary } from "../../types/transaction.types";
+import type { CategorySummary } from "../../types/category.types";
+import type { TransactionSummary } from "../../types/transaction.types";
 
 
 dayjs.extend(utc);
