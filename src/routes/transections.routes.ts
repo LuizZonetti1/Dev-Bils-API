@@ -1,20 +1,32 @@
 import type { FastifyInstance } from "fastify";
 import createTransection from "../controller/transections/createTransactions.controller";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import { createTransactionSchema } from "../schemas/transection.schema";
+import { createTransactionSchema, getTransactionsSchema } from "../schemas/transection.schema";
+import { getTransactions } from '../controller/transections/getTransactions.controller';
 
 
 const transactionRoutes = async (fastify: FastifyInstance): Promise<void> => {
 
     fastify.route({
+        //criação
         method: 'POST',
         url: '/',
         schema: {
             body: zodToJsonSchema(createTransactionSchema),
-        
+
         },
         handler: createTransection
-    })
+    });
+
+    //buscar com filtros
+    fastify.route({
+        method: 'GET',
+        url: '/',
+        schema: {
+            querystring: zodToJsonSchema(getTransactionsSchema),
+        },
+        handler: getTransactions
+    });
 
 }
 

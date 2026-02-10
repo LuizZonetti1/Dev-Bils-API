@@ -10,7 +10,7 @@ export const createTransactionSchema = z.object({
     description: z.string().min(1, 'A descrição é obrigatória'),
     amount: z.number().positive('O valor deve ser positivo'),
     date: z.coerce.date({
-        errorMap: () => ({ message: 'Data inválida' })    
+        errorMap: () => ({ message: 'Data inválida' })
     }),
     categoryId: z.string().refine(isValideObjectId, {
         message: 'ID de categoria inválido'
@@ -19,3 +19,16 @@ export const createTransactionSchema = z.object({
         errorMap: () => ({ message: 'Tipo de transação inválido' })
     })
 })
+
+export const getTransactionsSchema = z.object({
+    month: z.string().optional(),
+    year: z.string().optional(),
+    type: z.enum([TransactionType.INCOME, TransactionType.EXPENSE], {
+        errorMap: () => ({ message: 'Tipo de transação inválido' })
+    }).optional(),
+    categoryId: z.string().refine(isValideObjectId, {
+        message: 'ID de categoria inválido'
+    }).optional(),
+})
+
+export type GetTransactionsQuery = z.infer<typeof getTransactionsSchema>;
