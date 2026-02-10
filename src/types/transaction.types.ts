@@ -14,9 +14,9 @@ export type TransactionFilter = {
 }
 
 export interface TransactionSummary {
-    totalIncome: number;
-    totalExpense: number;
+    totalIncomes: number;
+    totalExpenses: number;
     balance: number;
-    expanseByCategory: CategorySummary[];
+    expensesByCategory: CategorySummary[];
 }
 
