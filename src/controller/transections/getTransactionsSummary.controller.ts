@@ -71,7 +71,7 @@ export const getTransactionsSummary = async (request: FastifyRequest<{ Querystri
         const summary: TransactionSummary = {
             totalExpenses,
             totalIncomes,
-            balance: totalIncomes - totalExpenses,
+            balance: Number((totalIncomes - totalExpenses).toFixed(2)),
             expensesByCategory: Array.from(groupedExpenses.values()).map((entry) => ({
                 ...entry,
                 percentage: Number.parseFloat(((entry.amount / totalExpenses) * 100).toFixed(2)),

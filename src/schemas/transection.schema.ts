@@ -36,5 +36,12 @@ export const getTransactionsSummarySchema = z.object({
     year: z.string({message: 'O ano é obrigatório'}),
 })
 
+export const deleteTransactionSchema = z.object({
+    id: z.string().refine(isValideObjectId, {
+        message: 'ID de transação inválido'
+    })
+})
+
 export type GetTransactionsQuery = z.infer<typeof getTransactionsSchema>;
 export type GetTransactionsSummaryQuery = z.infer<typeof getTransactionsSummarySchema>;
+export type DeleteTransactionParams = z.infer<typeof deleteTransactionSchema>;
